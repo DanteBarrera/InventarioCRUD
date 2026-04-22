@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inventario con agente de IA Local
 
-## Getting Started
+Este proyecto consiste en una aplicación web full-stack para la gestión de inventarios que integra generación de datos asistida por Inteligencia Artificial, ejecutada de forma local.
 
-First, run the development server:
+## Tecnologías Utilizadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* **Frontend:** Next.js, React, CSS.
+* **Backend:** Next.js 
+* **Base de Datos:** Supabase (PostgreSQL).
+* **Inteligencia Artificial:** Ollama (Modelo: `llama3.2:1b`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Características Principales del proyectpto 
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. **CRUD Completo:** Creación, lectura, actualización y eliminación de productos.
+2. **Soft Delete:** Eliminación lógica de registros (pasado de true a false) para mantener la integridad de la base de datos, de manera que se puede mantener un historial.
+3. **Generación con IA:** Autocompletado de nombre, descripción y precio sugerido a partir de una idea escrita por el usuario
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Requisitos Previos
 
-## Learn More
+Antes de ejecutar este proyecto, asegúrate de tener instalado:
+* [Node.js](https://nodejs.org/)
+* [Ollama](https://ollama.com/) 
 
-To learn more about Next.js, take a look at the following resources:
+El modelo Llama se descarga ejecutando el siguiente comando en terminal:
+ollama run llama3.2:1b
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+##Configuración e Instalación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clonar el repositorio y entrar a la carpeta:**
+   git clone <url del repositorio>
+   cd <nombre de la carpeta>
 
-## Deploy on Vercel
+2. **Instalar las dependencias:**
+   npm install
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Configurar las variables de entorno:**
+   Entra al a scr/lib/supabse.js y pon las llaves de supabase (url de supabase y anon_key)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Ejecutar el servidor de desarrollo:**
+   
+   npm run dev
+
+   Finalmente abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la aplicación, también que tienes que abirto ollama con el llama 3.2:b.
+   Al generar tarda un poco la IA.

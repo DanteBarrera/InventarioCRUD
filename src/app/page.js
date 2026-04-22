@@ -1,66 +1,75 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import styles from './page.module.css';
+import { obtenerProductos } from '@/services/productoService';
+import BotonEliminar from '@/components/BotonEliminar';
 
-export default function Home() {
+export default async function InventarioPage() {
+  const productos = await obtenerProductos();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.container}>
+      <header className={styles.header}>
+        <div>
+          <h1>Inventario</h1>
+          <p>Gestión de productos con asistencia de IA local</p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Link href="./productos/crearProductos" className={styles.btnPrimary}>
+          + Nuevo Producto
+        </Link>
+      </header>
+
+      <section className={styles.stats}>
+        <div className={styles.statCard}>
+          <span>Artículos en Inventario</span>
+          <strong>{productos.length}</strong>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
+          {/* agrupar contenido de la tabla  */}
+          <thead> 
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {productos.map((prod) => (
+              <tr key={prod.id}>
+                   {/* con substring mostrar máximo 60 carácteres de la cadena  */}
+                <td>
+                  <div className={styles.productData}>
+                    <strong>{prod.nombre}</strong>
+                    <small>{prod.descripcion ? prod.descripcion.substring(0, 60) + '...' : 'Sin descripción'}</small>         
+                    
+                  </div>
+                </td>
+                <td>
+                  <span className={styles.badge}>{prod.categoria || 'General'}</span>
+                </td>
+                 {/*Con toFIxed Poner dos decimales  */}
+                <td className={styles.price}>${prod.precio.toFixed(2)}</td>  
+                <td className={styles.actions}>
+                  <Link href={`./productos/editarProductos/${prod.id}`} className={styles.editLink}>
+                    Editar
+                  </Link>
+                  <BotonEliminar id={prod.id} className={styles.deleteBtn} />
+                </td>
+              </tr>
+            ))}
+            {productos.length === 0 && (
+              <tr>
+                <td colSpan="4" className={styles.empty}>
+                  No hay productos registrados en el sistema.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </main>
   );
 }
